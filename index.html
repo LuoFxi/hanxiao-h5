@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>含笑 · 半开最动人</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --cream:#FDFAF0;
+    --cream-2:#F6EEDB;
+    --ink:#2C3324;
+    --ink-soft:#6E7259;
+    --gold:#DFA53B;
+    --gold-deep:#9E6510;
+    --gold-l:#F3D489;
+    --plum:#8E3E62;
+    --leaf:#4F7A4A;
+    --line:rgba(44,51,36,.13);
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(80% 50% at 50% -10%, rgba(243,212,137,.36), transparent 70%),
+      radial-gradient(60% 40% at 100% 100%, rgba(79,122,74,.12), transparent 70%);
+  }
+  #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:0 26px}
+
+  /* ===== 通用排版 ===== */
+  .kicker{
+    font-family:var(--sans);font-size:10px;letter-spacing:.34em;
+    color:var(--gold-deep);text-transform:uppercase;
+  }
+  h2{
+    font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.5;
+    letter-spacing:.06em;margin:10px 0 0;
+  }
+  h2 em{font-style:normal;color:var(--gold-deep)}
+  p{margin:0}
+  .lead{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2.1;margin-top:18px}
+  .sec{padding:86px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+  /* ===== 入场动画 ===== */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== HERO ===== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
+  .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(66px,20vw,104px);
+    line-height:1;letter-spacing:.10em;margin:20px 0 0;
+    opacity:0;animation:fadeUp 1.2s .35s forwards;
+    background:linear-gradient(180deg,#35452A 0%,#8A6A22 52%,#E8B44C 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:var(--ink-soft);
+    margin-top:18px;opacity:0;animation:fadeUp 1.2s .6s forwards;
+  }
+  .hero .sub span{color:var(--gold-deep)}
+  .hero .hint{
+    margin-top:auto;display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;color:var(--gold-deep);
+    opacity:0;animation:fadeIn 1.4s 1.5s forwards;
+  }
+  .hint-bar{width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);animation:breathe 2.6s ease-in-out infinite}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes breathe{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:52px;background:linear-gradient(180deg,transparent,var(--gold));opacity:.6}
+
+  /* ===== 档案数字 ===== */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+  .stat{
+    border:1px solid var(--line);border-radius:2px;padding:20px 18px 18px;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(2px);
+    transition:border-color .4s,transform .4s;
+  }
+  .stat:active{transform:scale(.985);border-color:rgba(223,165,59,.6)}
+  .stat .num{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--gold-deep);line-height:1.2;display:block}
+  .stat .num small{font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.05em}
+  .stat .cap{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft);margin-top:8px}
+
+  .meta-list{margin-top:26px;border-top:1px solid var(--line)}
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .meta-row .k{color:var(--ink-soft);letter-spacing:.14em;font-size:11px;flex:0 0 auto}
+  .meta-row .v{font-family:var(--serif);text-align:right;letter-spacing:.03em}
+
+  /* ===== 形态热点 ===== */
+  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .figure img{display:block;width:100%;height:auto;filter:saturate(.96) contrast(1.02)}
+  .figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(44,51,36,.16);pointer-events:none}
+  .dot{
+    position:absolute;width:26px;height:26px;border-radius:50%;
+    background:transparent;border:1px solid rgba(255,255,255,.92);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    transition:transform .35s;
+  }
+  .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFFBE8;box-shadow:0 0 0 2px rgba(158,101,16,.6)}
+  .dot::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.55);animation:pulse 2.6s infinite;
+  }
+  .dot.active{transform:scale(1.18)}
+  .dot.active::before{background:var(--gold-l)}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+  .note{
+    margin-top:16px;min-height:74px;
+    border-left:1px solid var(--gold);padding:2px 0 2px 16px;
+  }
+  .note .nt{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--ink)}
+  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.95;margin-top:6px}
+  .fade-swap{animation:swapIn .5s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== 家族切换 ===== */
+  .tabs{display:flex;gap:0;margin-top:26px;border-bottom:1px solid var(--line)}
+  .tab{
+    flex:1;background:none;border:0;padding:12px 0 14px;cursor:pointer;
+    font-family:var(--serif);font-size:13.5px;letter-spacing:.06em;color:var(--ink-soft);
+    position:relative;transition:color .3s;
+  }
+  .tab span{display:block;font-size:8.5px;letter-spacing:.14em;margin-top:3px;opacity:.55;font-family:var(--sans)}
+  .tab::after{content:"";position:absolute;left:6%;right:6%;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .tab.on{color:var(--gold-deep)}
+  .tab.on::after{transform:scaleX(1)}
+  .panel{margin-top:26px}
+  .swatch{
+    height:78px;border-radius:2px;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:12px 14px;
+    transition:background 1s ease;
+  }
+  .swatch .sw-t{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:rgba(44,51,36,.72)}
+  .swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 60%)}
+  .rows{margin-top:20px;display:grid;gap:14px}
+  .row .rl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
+  .row .rl b{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:.02em;font-size:12px}
+  .bar{height:3px;background:rgba(44,51,36,.1);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-l),var(--gold-deep));width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .panel .txt{font-size:12.5px;color:var(--ink-soft);line-height:2;margin-top:18px}
+
+  /* ===== 名字滚动 ===== */
+  .chips{display:flex;gap:10px;overflow-x:auto;margin-top:24px;padding-bottom:8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);padding:9px 16px;border-radius:40px;
+    font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:var(--ink);
+    background:rgba(255,255,255,.55);white-space:nowrap;transition:border-color .3s,background .3s,color .3s;
+  }
+  .chip.on{border-color:var(--gold);background:rgba(223,165,59,.14);color:var(--gold-deep)}
+  .chip-tip{font-size:11.5px;color:var(--gold-deep);letter-spacing:.1em;margin-top:10px;min-height:20px}
+
+  /* ===== 树下 ===== */
+  .collage{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:26px;align-items:end}
+  .collage figure{margin:0;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .collage img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .collage figure:first-child img{aspect-ratio:3/4}
+  .collage figure:last-child img{aspect-ratio:3/4.4;object-position:52% 50%}
+  .quote{font-family:var(--serif);font-size:17px;line-height:2;letter-spacing:.05em;margin-top:26px;color:var(--ink)}
+  .quote span{color:var(--gold-deep)}
+  .places{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
+  .places i{font-style:normal;color:var(--gold)}
+
+  /* ===== 用途手风琴 ===== */
+  .use{margin-top:22px;border-top:1px solid var(--line)}
+  .use-item{border-bottom:1px solid var(--line)}
+  .use-head{
+    width:100%;background:none;border:0;padding:18px 0;display:flex;align-items:center;gap:14px;
+    cursor:pointer;text-align:left;color:var(--ink);
+  }
+  .use-head .idx{font-family:var(--serif);font-size:11px;color:var(--gold-deep);letter-spacing:.1em;flex:0 0 auto}
+  .use-head .nm{font-family:var(--serif);font-size:16px;letter-spacing:.1em;flex:1}
+  .use-head .nm span{display:block;font-size:10px;letter-spacing:.18em;color:var(--ink-soft);font-family:var(--sans);margin-top:2px}
+  .use-head .pm{width:12px;height:12px;position:relative;flex:0 0 auto}
+  .use-head .pm::before,.use-head .pm::after{content:"";position:absolute;background:var(--gold-deep);transition:transform .4s,opacity .4s}
+  .use-head .pm::before{left:0;right:0;top:5.5px;height:1px}
+  .use-head .pm::after{top:0;bottom:0;left:5.5px;width:1px}
+  .use-item.open .pm::after{transform:scaleY(0)}
+  .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+  .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
+
+  /* ===== 文化 ===== */
+  .culture{text-align:center;padding:96px 0}
+  .culture .big{
+    font-family:var(--serif);font-size:clamp(34px,11vw,46px);letter-spacing:.22em;
+    color:var(--ink);line-height:1.6;margin:22px 0 0;
+  }
+  .culture .big span{color:var(--gold-deep)}
+  .culture .desc{font-size:12.5px;color:var(--ink-soft);line-height:2.1;max-width:440px;margin:20px auto 0;letter-spacing:.04em}
+
+  /* ===== 页脚 ===== */
+  footer{padding:0 0 54px;text-align:center}
+  footer .fl{font-size:10.5px;color:rgba(44,51,36,.46);letter-spacing:.14em;line-height:2.2}
+  footer .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7;margin:26px auto}
+
+  /* ===== 小提示 ===== */
+  .toast{
+    position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);
+    background:rgba(44,51,36,.92);color:#FFF8E4;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.14em;padding:11px 20px;border-radius:40px;
+    opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:9;white-space:nowrap;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (min-width:700px){
+    h2{font-size:27px}
+    .sec{padding:104px 0}
+  }
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+<div class="toast" id="toast">是香蕉味儿的</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="kicker">MICHELIA FIGO</div>
+    <h1>含笑</h1>
+    <div class="sub">晚春最<span>甜</span>的一口香蕉香</div>
+    <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 让花香散开</span></div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Profile · 档案</div>
+      <h2>花不开全，<br>才叫<em>「含笑」</em></h2>
+      <p class="lead">含笑是木兰科含笑属的常绿灌木，和玉兰是亲戚。别的花争着往开里开，它偏不——六片花被片只微微张开一条缝，像抿着嘴笑，古人便叫它「含笑」。凑近一闻，是熟透香蕉的甜香。</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="num">3–5<small>月</small></span><span class="cap">花期 · 花叶同放</span></div>
+      <div class="stat"><span class="num">6<small>枚</small></span><span class="cap">花被片 · 肉质肥厚</span></div>
+      <div class="stat"><span class="num">7–8<small>月</small></span><span class="cap">果期 · 结聚合果</span></div>
+      <div class="stat"><span class="num">2–3<small>米</small></span><span class="cap">常绿灌木 · 分枝稠密</span></div>
+    </div>
+
+    <div class="meta-list reveal">
+      <div class="meta-row"><span class="k">学名</span><span class="v">Michelia figo（Magnolia figo）</span></div>
+      <div class="meta-row"><span class="k">家族</span><span class="v">木兰科 · 含笑属（今并入木兰属）</span></div>
+      <div class="meta-row"><span class="k">原产</span><span class="v">中国南部 · 华南一带</span></div>
+      <div class="meta-row"><span class="k">香气</span><span class="v">熟香蕉般的甜香 · 乙酸异丁酯</span></div>
+      <div class="meta-row"><span class="k">寓意</span><span class="v">含蓄 · 矜持 · 满含笑意</span></div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Anatomy · 形态</div>
+      <h2>四个细节，<em>认出</em>一朵含笑</h2>
+      <p class="lead">象牙色的六片花被片，边缘描着一丝紫红；中间一柱碧绿的雌蕊群最抢眼，旁边围着一圈紫红色花丝。</p>
+    </div>
+
+    <div class="figure reveal" id="figure">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAXcbjitAoLa6hxWCRZcdRV2nOe" alt="一朵盛开的含笑花，象牙色花被片带粉紫晕，中心是翠绿的雌蕊群">
+      <button class="dot active" data-i="0" style="left:22%;top:62%" aria-label="花被片"></button>
+      <button class="dot" data-i="1" style="left:52%;top:48%" aria-label="雌蕊群"></button>
+      <button class="dot" data-i="2" style="left:87%;top:13%" aria-label="叶"></button>
+      <button class="dot" data-i="3" style="left:16%;top:28%" aria-label="枝"></button>
+    </div>
+
+    <div class="note reveal">
+      <div class="nt" id="nt">花 · 六片，只开一半</div>
+      <div class="nd" id="nd">花单生叶腋，花被片 6 枚、肉质肥厚，淡黄或乳白，边缘常带紫红晕。花开时只微微张开一条缝、微微下垂，像含羞带笑；花期 3–5 月，花和叶一起长出来。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、含笑家族 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Kin · 家族</div>
+      <h2>含笑家四个兄弟，<em>各有各的香</em></h2>
+      <p class="lead">含笑属有七十多个成员——点开对比它们的香、个子和脾气。</p>
+    </div>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-k="hx">含笑<span>BANANA SHRUB</span></button>
+      <button class="tab" data-k="zi">紫花含笑<span>PURPLE</span></button>
+      <button class="tab" data-k="yn">云南含笑<span>YUNNAN</span></button>
+      <button class="tab" data-k="ss">深山含笑<span>MAUDIAE</span></button>
+    </div>
+
+    <div class="panel reveal" id="panel">
+      <div class="swatch" id="swatch" style="background:linear-gradient(135deg,#FFFDF2,#F7E3A6 52%,#E4B14C 84%,#A5577A)"><span class="sw-t" id="swt">象牙黄 · 紫红边</span></div>
+      <div class="rows">
+        <div class="row"><div class="rl"><span>香气浓度（示意）</span><b id="fragTxt">最浓 · 香蕉甜香</b></div><div class="bar"><i id="barFrag"></i></div></div>
+        <div class="row"><div class="rl"><span>株高（示意）</span><b id="heightTxt">2–3 米 · 常绿灌木</b></div><div class="bar"><i id="barHeight"></i></div></div>
+      </div>
+      <div class="txt" id="ptxt">含笑属最有名的一种：花小、半开、香蕉甜香，长江以南的庭院、公园、绿篱里处处有它。分枝稠密，很耐修剪，一米多高的就是一棵「含笑球」。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、名字 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Names · 名号</div>
+      <h2>一家子，<em>十几个</em>名字</h2>
+      <p class="lead">有正式名、有俗名、还有按香味起的外号。滑动看看，点一点有解释。</p>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip on" data-tip="最经典的含笑，乳黄半开，香蕉甜香，南方庭院和公园最常见。">含笑</button>
+      <button class="chip" data-tip="民间的俗名，只因那股熟香蕉味；也有地方叫它「十里香」。">香蕉花</button>
+      <button class="chip" data-tip="含笑属里唯一开紫花的，原产粤北、湘南、桂东北，气味像甜酒，贵州一带叫它「酒糟花」。">紫花含笑</button>
+      <button class="chip" data-tip="云南特有，又叫皮袋香、山栀子；花纯白极香，昆明园林里常被修成绿篱或盆景桩头。">云南含笑</button>
+      <button class="chip" data-tip="常绿乔木，早春满树白花像落雪，花大如荷；产湘南、福建、广东、广西、贵州的山地。">深山含笑</button>
+      <button class="chip" data-tip="中国特有的珍稀树种，树干挺拔，叶子先端有个小尖头，淡黄花藏在叶丛里。">乐昌含笑</button>
+      <button class="chip" data-tip="花淡黄、基部带紫，叶背锈金色绒毛，花和叶都好看。">金叶含笑</button>
+      <button class="chip" data-tip="常绿乔木，花白而多，2–4 月开满一树，云南、四川常见。">多花含笑</button>
+      <button class="chip" data-tip="含笑属里有名的香花，夏秋开花，花白细长，香气浓烈，常被串成花串。">白兰</button>
+      <button class="chip" data-tip="白兰的姐妹，花橙黄色，比白兰更暖，香味同样浓。">黄兰</button>
+      <button class="chip" data-tip="又叫醉香含笑，广东常见乡土树种，花白色、满树芳香。">火力楠</button>
+      <button class="chip" data-tip="园艺修剪成的球形，庭院门口、路边最常看到的含笑造型。">含笑球</button>
+    </div>
+    <div class="chip-tip" id="chipTip">含笑 · 最经典的含笑，乳黄半开，香蕉甜香，南方庭院和公园最常见。</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、树下 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">In the Courtyard · 树下</div>
+      <h2>晚春一到，<em>整条巷子都甜了</em></h2>
+    </div>
+    <div class="collage reveal">
+      <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NFScbktG3oq1XnxpjJtcZDMCnMg" alt="枝头两朵半开的含笑花苞，乳白带紫红边"></figure>
+      <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JrUsbcL2HoCkjBxxKc0cbbHTn4f" alt="一株开满乳白色小花的含笑树"></figure>
+    </div>
+    <p class="quote reveal">别的花忙着开尽，<br>它只肯<span>笑一半，香一整条街。</span></p>
+    <div class="places reveal">
+      <span><i>·</i> 广州</span><span><i>·</i> 福州</span><span><i>·</i> 南宁</span><span><i>·</i> 长沙</span><span><i>·</i> 昆明</span><span><i>·</i> 成都</span><span><i>·</i> 杭州</span><span><i>·</i> 苏州</span>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 六、用途 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">On the Table · 入馔</div>
+      <h2>闻的是香，<em>喝的是花</em></h2>
+      <p class="lead">含笑不结果给人吃，它的好全在一缕香里——花能窨茶、能提芳香油，也是一味老药材。四样归宿，点开看。</p>
+    </div>
+
+    <div class="use reveal" id="use">
+      <div class="use-item open">
+        <button class="use-head"><span class="idx">01</span><span class="nm">含笑花茶<span>SCENTED TEA</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">初开的含笑花被片拌入绿茶或红茶，一层茶、一层花地窨制，茶汤里便带上熟果般的甜香。传统薰花工艺里，含笑是难得的「甜香担当」。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">02</span><span class="nm">芳香油<span>ESSENTIAL OIL</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">含笑花瓣可以提取芳香油。它的香气主调是乙酸异丁酯——也正是熟香蕉气味的来源，所以闻起来才那么像水果。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">03</span><span class="nm">药用<span>MEDICINE</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">传统上含笑花可入药，民间认为它有理气解郁之效。药用需经专业处理并在医师指导下使用，不要自行采来服用。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">04</span><span class="nm">天然香包<span>OLD CUSTOM</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">南方旧时，人们爱把半开的含笑簪在发间，或放进手帕、衣柜里当天然香包；如今它的香气也被用于香水和化妆品的调香。</div></div>
+      </div>
+    </div>
+
+    <div class="figure reveal" style="margin-top:26px">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UlCxbiJ8pofLb6xaQy9cpqDLnEd" alt="双手捧着拌入含笑花苞的茶叶，正在窨制含笑花茶">
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 七、文化 ===== -->
+  <section class="culture">
+    <div class="reveal">
+      <div class="kicker">In Culture · 意象</div>
+      <div class="big">含笑<span>不语</span></div>
+      <p class="desc">宋代李纲在《含笑花赋》里写：「南方花木之美者，莫若含笑……花常若菡萏之未放者」。明代高濂也写它「半吐半开芳抱」。它总是花半开、头微低，成了含蓄、矜持与喜悦的象征——林清玄说，含笑是「喜悦的香」。它的名字本身，就是一句让人心情变好的话。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="dot-sep"></div>
+    <div class="fl">
+      资料出处 · 中国科学院华南植物园 / 香港植物标本室 / 昆明市园林绿化局 / 《中国植物志》<br>
+      图片 · 网络实景照片，仅作科普示意
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 花瓣 canvas（六片含笑小花） ===== */
+  var cv = document.getElementById('petals');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var petals = [];
+  var bursts = [];
+
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    petals = [];
+    var n = W < 520 ? 14 : 24;
+    for (var i = 0; i < n; i++){
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 3.2 + Math.random() * 4.2,
+        vy: 0.18 + Math.random() * 0.52,
+        vx: -0.18 + Math.random() * 0.36,
+        a: Math.random() * Math.PI * 2,
+        va: (-0.5 + Math.random() * 1.0) * 0.01,
+        o: 0.22 + Math.random() * 0.36
+      });
+    }
+  }
+  function flower(x, y, r, a, alpha){
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(a);
+    for (var k = 0; k < 6; k++){
+      ctx.save();
+      ctx.rotate(k * Math.PI / 3);
+      var g = ctx.createRadialGradient(0, -r * 0.30, r * 0.04, 0, -r * 0.56, r * 0.68);
+      g.addColorStop(0, 'rgba(255,252,236,' + alpha + ')');
+      g.addColorStop(0.72, 'rgba(250,232,178,' + alpha + ')');
+      g.addColorStop(1, 'rgba(214,150,76,' + alpha + ')');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.56, r * 0.36, r * 0.62, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(116,158,86,' + Math.min(1, alpha + .2) + ')';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.40, 0, Math.PI * 2);
+    ctx.lineWidth = Math.max(0.6, r * 0.10);
+    ctx.strokeStyle = 'rgba(158,70,100,' + alpha + ')';
+    ctx.stroke();
+    ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < petals.length; i++){
+      var p = petals[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.28; p.a += p.va;
+      if (p.y > H + 24){ p.y = -24; p.x = Math.random() * W; }
+      if (p.x < -24) p.x = W + 24; if (p.x > W + 24) p.x = -24;
+      flower(p.x, p.y, p.r, p.a, p.o);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--){
+      var b = bursts[j];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.045; b.a += b.va; b.life -= 0.012;
+      if (b.life <= 0){ bursts.splice(j, 1); continue; }
+      flower(b.x, b.y, b.r, b.a, Math.max(0, b.life) * 0.9);
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) loop();
+
+  /* ===== 点击散香 + 小提示 ===== */
+  var toast = document.getElementById('toast');
+  var lines = ['是香蕉味儿的','香得有点上头','含笑，半开半掩','晚风里都是甜的'];
+  var toastTimer;
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 12; i++){
+      bursts.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 3.4,
+        vy: -1 - Math.random() * 2.6,
+        r: 3.2 + Math.random() * 3.8,
+        a: Math.random() * 6.28,
+        va: (Math.random() - 0.5) * 0.16,
+        life: 0.75 + Math.random() * 0.5
+      });
+    }
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button, a, .chips')) return;
+    burst(e.clientX, e.clientY);
+    toast.textContent = lines[Math.floor(Math.random() * lines.length)];
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  });
+
+  /* ===== 滚动入场 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 形态热点 ===== */
+  var data = [
+    ['花 · 六片，只开一半', '花单生叶腋，花被片 6 枚、肉质肥厚，淡黄或乳白，边缘常带紫红晕。花开时只微微张开一条缝、微微下垂，像含羞带笑；花期 3–5 月，花和叶一起长出来。'],
+    ['蕊 · 碧绿一柱，紫丝一圈', '中间那根翠绿色的「小玉米棒」是雌蕊群，下面托着一截短柄；围在外面的紫红色细丝是雄蕊。花谢后会结出 2–3.5 厘米长的聚合果。'],
+    ['叶 · 革质的油亮', '叶片互生、革质，狭椭圆形或倒卵状椭圆形，长 4–10 厘米；正面深绿油亮，背面中脉带棕褐色毛，叶柄很短，托叶痕几乎长到叶柄顶端。'],
+    ['枝 · 披着黄褐绒毛', '芽、嫩枝、叶柄和花梗都密被黄褐色绒毛；树皮灰褐色，分枝多而稠密，很耐修剪，常被修成圆球或绿篱。']
+  ];
+  var dots = document.querySelectorAll('.dot');
+  var nt = document.getElementById('nt'), nd = document.getElementById('nd');
+  dots.forEach(function(d){
+    d.addEventListener('click', function(e){
+      e.stopPropagation();
+      dots.forEach(function(x){ x.classList.remove('active'); });
+      d.classList.add('active');
+      var it = data[+d.dataset.i];
+      nt.textContent = it[0]; nd.textContent = it[1];
+      nt.classList.remove('fade-swap'); nd.classList.remove('fade-swap');
+      void nt.offsetWidth;
+      nt.classList.add('fade-swap'); nd.classList.add('fade-swap');
+    });
+  });
+
+  /* ===== 含笑家族 ===== */
+  var groups = {
+    hx: {
+      bg: 'linear-gradient(135deg,#FFFDF2,#F7E3A6 52%,#E4B14C 84%,#A5577A)', name: '象牙黄 · 紫红边',
+      frag: [95, '最浓 · 香蕉甜香'], height: [30, '2–3 米 · 常绿灌木'],
+      txt: '含笑属最有名的一种：花小、半开、香蕉甜香，长江以南的庭院、公园、绿篱里处处有它。分枝稠密，很耐修剪，一米多高的就是一棵「含笑球」。'
+    },
+    zi: {
+      bg: 'linear-gradient(135deg,#D8577E,#9A2B58 55%,#5E1738)', name: '深紫 · 墨紫',
+      frag: [90, '浓香 · 似甜酒'], height: [34, '2–5 米 · 灌木或小乔木'],
+      txt: '含笑属里唯一开紫花的「异类」，原产广东北部、湖南南部、广西东北部；花被片 6 枚，紫红至深紫，气味像甜酒，也被叫作「酒糟花」，花期 3–6 月。'
+    },
+    yn: {
+      bg: 'linear-gradient(135deg,#FFFFFF,#FBF4E2 60%,#EDD9A8)', name: '纯白 · 暖黄心',
+      frag: [82, '极香 · 山栀子味'], height: [38, '可达 4 米 · 灌木'],
+      txt: '云南特有的乡土树种，又叫皮袋香、山栀子。花纯白、极芳香，花期 3–4 月；耐修剪，常被做成绿篱，老桩还是珍贵的盆景材料。'
+    },
+    ss: {
+      bg: 'linear-gradient(135deg,#FFFFFF,#F6F1E4 55%,#DCD2B0)', name: '洁白 · 大花如荷',
+      frag: [70, '清甜 · 花大'], height: [100, '15–20 米 · 常绿乔木'],
+      txt: '含笑属里的「高个儿」：常绿乔木，早春满树白花像落了一层雪，花比含笑大得多；产湘南、福建、广东、广西、贵州的山地，也是南方常见的行道树。'
+    }
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var swatch = document.getElementById('swatch'), swt = document.getElementById('swt');
+  var barFrag = document.getElementById('barFrag'), barHeight = document.getElementById('barHeight');
+  var fragTxt = document.getElementById('fragTxt'), heightTxt = document.getElementById('heightTxt');
+  var ptxt = document.getElementById('ptxt');
+  function paintGroup(k, animate){
+    var g = groups[k];
+    swatch.style.background = g.bg;
+    swt.textContent = g.name;
+    fragTxt.textContent = g.frag[1];
+    heightTxt.textContent = g.height[1];
+    ptxt.textContent = g.txt;
+    if (animate){
+      barFrag.style.width = '0%'; barHeight.style.width = '0%';
+      setTimeout(function(){
+        barFrag.style.width = g.frag[0] + '%';
+        barHeight.style.width = g.height[0] + '%';
+      }, 60);
+    } else {
+      barFrag.style.width = g.frag[0] + '%';
+      barHeight.style.width = g.height[0] + '%';
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      paintGroup(t.dataset.k, true);
+    });
+  });
+  var panelSeen = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ paintGroup('hx', true); panelSeen.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  panelSeen.observe(document.getElementById('panel'));
+
+  /* ===== 名字 chips ===== */
+  var chips = document.querySelectorAll('.chip');
+  var chipTip = document.getElementById('chipTip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      chipTip.textContent = c.textContent + ' · ' + c.dataset.tip;
+    });
+  });
+
+  /* ===== 手风琴 ===== */
+  document.querySelectorAll('.use-item').forEach(function(item){
+    var head = item.querySelector('.use-head');
+    var body = item.querySelector('.use-body');
+    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
+    head.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.use-item').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.use-body').style.maxHeight = '0px';
+      });
+      if (!isOpen){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ===== 图片轻微视差 ===== */
+  if (!reduce){
+    var figs = document.querySelectorAll('.collage img');
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        figs.forEach(function(img){
+          var r = img.getBoundingClientRect();
+          var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          img.style.transform = 'scale(1.06) translateY(' + (p * -12).toFixed(1) + 'px)';
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
