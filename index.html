@@ -549,6 +549,8 @@
   }
   function kick(){ tryPlay(); }
   document.addEventListener('pointerdown', kick);
+  document.addEventListener('touchstart', kick, { passive: true });
+  document.addEventListener('WeixinJSBridgeReady', tryPlay, false);
   window.addEventListener('load', tryPlay);
   mBtn.addEventListener('click', function(){
     if (bgm.paused){
