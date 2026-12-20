@@ -13,6 +13,8 @@
 <link rel="canonical" href="https://luofxi.github.io/hanxiao-h5/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"含笑 · 半开最动人","description":"含笑科普互动页：花期、形态、含笑家族四兄弟、十二个名字与含笑花茶、芳香油小百科。","inLanguage":"zh-CN","about":{"@type":"Thing","name":"含笑 Michelia figo"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230C1F19'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23D9A441' font-family='serif'%3E%E5%90%AB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="dns-prefetch" href="https://media.doubao.com">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
   :root{
@@ -167,13 +169,37 @@
   .culture .big{font-family:var(--serif);font-weight:900;font-size:clamp(36px,11vw,50px);letter-spacing:.2em;line-height:1.5;margin-top:20px;background:linear-gradient(180deg,#F8E7B8,#D9A441 62%,#A66E1C);-webkit-background-clip:text;background-clip:text;color:transparent}
   .culture p{font-size:13px;line-height:2.2;color:var(--dim);max-width:440px;margin:22px auto 0;letter-spacing:.04em}
 
-  footer{padding:0 0 100px;text-align:center}
+  footer{padding:0 0 calc(100px + env(safe-area-inset-bottom));text-align:center}
   footer .d{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);margin:0 auto 24px;opacity:.8}
   footer p{font-size:11px;color:rgba(241,232,212,.5);letter-spacing:.14em;line-height:2.2}
+  .sis{display:inline-block;margin-bottom:20px;font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;color:var(--gold-l);text-decoration:none;border-bottom:1px solid rgba(217,164,65,.45);padding-bottom:3px}
+
+  /* ===== 图片加载占位 & 淡入 ===== */
+  img{transition:opacity .55s ease}
+  img.loading{opacity:0}
+  main img{cursor:zoom-in}
+  .ph{background:linear-gradient(110deg,#0F251E 20%,#1B3A2F 40%,#0F251E 60%) !important;background-size:200% 100% !important;animation:shimmer 1.6s linear infinite}
+  @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+  /* ===== 图片放大预览 ===== */
+  .lb{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,14,11,.92);opacity:0;pointer-events:none;transition:opacity .3s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb figure{margin:0;max-width:min(92vw,720px);text-align:center;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .lb.on figure{transform:none}
+  .lb img{display:block;max-width:100%;max-height:74vh;width:auto;height:120px;object-fit:contain;margin:0 auto;border-radius:8px;box-shadow:0 26px 70px rgba(0,0,0,.6);transition:opacity .4s ease}
+  .lb img.ready{height:auto}
+  .lb figcaption{margin-top:14px;font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:var(--gold-l)}
+  .lb-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(241,232,212,.08);color:var(--ivory);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+  /* ===== 桌面宽屏 ===== */
+  @media (min-width:900px){
+    main{max-width:760px}
+    .ktrack{margin-left:-26px;margin-right:-26px}
+  }
 
   /* ===== 音乐按钮 ===== */
   .music{
-    position:fixed;right:16px;bottom:18px;z-index:8;width:48px;height:48px;border-radius:50%;
+    position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;
     border:1px solid var(--gold);background:rgba(12,31,25,.86);color:var(--gold-l);cursor:pointer;
     display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
     transition:transform .3s,box-shadow .4s;box-shadow:0 6px 20px rgba(0,0,0,.35);
@@ -192,7 +218,7 @@
   /* ===== 阅读进度 & 回到顶部 ===== */
   .prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,rgba(242,208,132,.5),var(--gold-l));z-index:10;transition:width .1s linear}
   .top{
-    position:fixed;right:16px;bottom:76px;z-index:8;width:42px;height:42px;border-radius:50%;
+    position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;width:42px;height:42px;border-radius:50%;
     border:1px solid var(--line);background:rgba(12,31,25,.86);color:var(--gold-l);cursor:pointer;
     display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
     transform:translateY(8px);transition:opacity .35s,transform .35s;backdrop-filter:blur(8px);
@@ -209,7 +235,7 @@
   @keyframes eq{0%,100%{height:4px}50%{height:15px}}
 
   .toast{
-    position:fixed;left:50%;bottom:80px;transform:translate(-50%,16px);
+    position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
     background:rgba(241,232,212,.95);color:#12261F;font-family:var(--serif);font-size:13px;letter-spacing:.16em;
     padding:10px 22px;border-radius:40px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;z-index:7;white-space:nowrap;
   }
@@ -415,6 +441,7 @@
 
   <footer>
     <div class="d"></div>
+    <a class="sis" href="https://luofxi.github.io/taohua-h5/">本月花事 · 另一篇：桃花 →</a>
     <p>资料出处 · 中国科学院华南植物园 / 香港植物标本室 / 昆明市园林绿化局 / 《中国植物志》<br>图片 · 网络实景照片，仅作科普示意 · 配乐 · AI 生成纯音乐</p>
   </footer>
 
@@ -424,8 +451,12 @@
   <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
   <span class="eq"><i></i><i></i><i></i><i></i></span>
 </button>
-<audio id="bgm" loop preload="auto" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O34IbV4wkozCpzxPikicqldLn5h"></audio>
+<audio id="bgm" loop preload="metadata" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O34IbV4wkozCpzxPikicqldLn5h"></audio>
 <button class="top" id="topBtn" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lb-x" aria-label="关闭预览">×</button>
+  <figure><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lbCap"></figcaption></figure>
+</div>
 
 <script>
 (function(){
@@ -481,7 +512,9 @@
     ctx.fill();
     ctx.restore();
   }
+  var cRun = false;
   function loop(){
+    if (document.hidden){ cRun = false; return; }
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < petals.length; i++){
       var p = petals[i];
@@ -500,7 +533,10 @@
   }
   resize();
   window.addEventListener('resize', resize);
-  if (!reduce) loop();
+  if (!reduce){ cRun = true; loop(); }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !reduce && !cRun){ cRun = true; loop(); }
+  });
 
   /* ===== 点击散香 + 提示 ===== */
   var toast = document.getElementById('toast');
@@ -541,10 +577,11 @@
   var spTabs = document.querySelectorAll('.sp-tab');
   var spT = document.getElementById('spT'), spD = document.getElementById('spD');
   spTabs.forEach(function(b){
+    b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
     b.addEventListener('click', function(e){
       e.stopPropagation();
-      spTabs.forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
+      spTabs.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
       var s = spots[+b.dataset.i];
       spot.style.setProperty('--x', s.p[0] + '%');
       spot.style.setProperty('--y', s.p[1] + '%');
@@ -553,6 +590,21 @@
       void spT.offsetWidth;
       spT.classList.add('swap'); spD.classList.add('swap');
     });
+  });
+  var spWrap = document.getElementById('spTabs');
+  spWrap.setAttribute('role', 'group');
+  spWrap.addEventListener('keydown', function(e){
+    var arr = Array.prototype.slice.call(spTabs);
+    var cur = arr.indexOf(document.activeElement);
+    if (cur < 0) return;
+    var nxt = cur;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nxt = (cur + 1) % arr.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nxt = (cur - 1 + arr.length) % arr.length;
+    else if (e.key === 'Home') nxt = 0;
+    else if (e.key === 'End') nxt = arr.length - 1;
+    else return;
+    e.preventDefault();
+    arr[nxt].focus(); arr[nxt].click();
   });
 
   /* ===== 家族卡片进度条：进入视口后生长 ===== */
@@ -622,6 +674,17 @@
   setTimeout(function(){ if (!playing && !muted && bgm.paused) mBtn.classList.add('tip'); }, 1700);
   mBtn.addEventListener('click', function(){ mBtn.classList.remove('tip'); });
 
+  /* 切到后台自动暂停，回到前台再续播 */
+  var resumeOnShow = false;
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){
+      if (!bgm.paused){ resumeOnShow = true; bgm.pause(); }
+    } else if (resumeOnShow && !muted){
+      resumeOnShow = false;
+      bgm.play().then(function(){ fadeTo(TARGET); }).catch(function(){});
+    }
+  });
+
   /* ===== 阅读进度 & 回到顶部 ===== */
   var prog = document.getElementById('prog');
   var topBtn = document.getElementById('topBtn');
@@ -633,6 +696,37 @@
   topBtn.addEventListener('click', function(){
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
+
+  /* ===== 图片骨架占位 + 淡入 ===== */
+  document.querySelectorAll('main img').forEach(function(im){
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add('loading');
+    var p = im.parentElement; if (p) p.classList.add('ph');
+    function done(){ im.classList.remove('loading'); if (p) p.classList.remove('ph'); }
+    im.addEventListener('load', done, { once: true });
+    im.addEventListener('error', done, { once: true });
+  });
+
+  /* ===== 图片放大预览 ===== */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  function closeLB(){ lb.classList.remove('on'); lbImg.classList.remove('ready'); document.body.style.overflow = ''; }
+  lbImg.addEventListener('load', function(){ lbImg.classList.add('ready'); });
+  document.querySelectorAll('.spot > img, .layer img, .tea img').forEach(function(im){
+    im.addEventListener('click', function(e){
+      e.stopPropagation();
+      var cap = '';
+      var f = im.closest('figure');
+      if (f && f.querySelector('figcaption')) cap = f.querySelector('figcaption').textContent;
+      lbImg.classList.remove('ready');
+      lbImg.src = im.currentSrc || im.src;
+      lbImg.alt = im.alt || '';
+      lbCap.textContent = cap || (im.alt || '点击任意处关闭');
+      lb.classList.add('on');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  lb.addEventListener('click', closeLB);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('on')) closeLB(); });
 
   /* ===== 图片轻微视差 ===== */
   if (!reduce){
