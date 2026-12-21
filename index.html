@@ -252,36 +252,44 @@
     .ktrack{margin-left:-26px;margin-right:-26px}
   }
 
-  /* ===== 音乐按钮 ===== */
+  /* ===== 音乐按钮：含笑花形（六瓣乳白带紫晕 · 翠绿雌蕊心） ===== */
   .music{
-    position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;
-    border:1px solid var(--gold);background:rgba(12,31,25,.86);color:var(--gold-l);cursor:pointer;
-    display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
-    transition:transform .3s,box-shadow .4s;box-shadow:0 6px 20px rgba(0,0,0,.35);
+    position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;width:58px;height:58px;
+    padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .3s,filter .4s;
   }
   .music:active{transform:scale(.92)}
-  .music svg{width:20px;height:20px;display:block}
-  .music .eq{display:none;align-items:flex-end;gap:2.5px;height:16px}
-  .music .eq i{width:2.5px;height:4px;background:var(--gold-l);border-radius:2px}
-  
+  .music .flower{width:100%;height:100%;display:block}
+  .music .petals path{fill:url(#petG);stroke:#A24D70;stroke-opacity:.55;stroke-width:.9}
+  .music .core{fill:url(#coreG);stroke:rgba(242,208,132,.85);stroke-width:1}
+  .music .note,.music .eq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .music .note{display:flex;align-items:center;justify-content:center}
+  .music .note svg{width:14px;height:14px;display:block;color:#FBF6E2}
+  .music .eq{display:none;align-items:flex-end;gap:2px;height:12px}
+  .music .eq i{width:2px;height:3px;background:#FBF6E2;border-radius:1px}
+  .music:not(.on) .flower{animation:petpose 6s ease-in-out infinite}
+  @keyframes petpose{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.05) rotate(3deg)}}
+
   /* ===== 阅读进度 & 回到顶部 ===== */
   .prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,rgba(242,208,132,.5),var(--gold-l));z-index:10;transition:width .1s linear}
   .top{
-    position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;width:42px;height:42px;border-radius:50%;
+    position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;width:42px;height:42px;border-radius:50%;
     border:1px solid var(--line);background:rgba(12,31,25,.86);color:var(--gold-l);cursor:pointer;
     display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
     transform:translateY(8px);transition:opacity .35s,transform .35s;backdrop-filter:blur(8px);
   }
   .top.show{opacity:1;pointer-events:auto;transform:none}
   .top svg{width:16px;height:16px;display:block}
-  .music.on{box-shadow:0 0 0 4px rgba(217,164,65,.18),0 0 26px rgba(217,164,65,.35);color:#FFF3D6}
+  .music.on{filter:drop-shadow(0 0 10px rgba(242,208,132,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .music.on .flower{animation:petturn 18s linear infinite}
+  @keyframes petturn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   .music.on .note{display:none}
   .music.on .eq{display:flex}
   .music.on .eq i{animation:eq 1s ease-in-out infinite}
   .music.on .eq i:nth-child(2){animation-delay:.16s}
   .music.on .eq i:nth-child(3){animation-delay:.32s}
   .music.on .eq i:nth-child(4){animation-delay:.48s}
-  @keyframes eq{0%,100%{height:4px}50%{height:15px}}
+  @keyframes eq{0%,100%{height:3px}50%{height:11px}}
 
   .toast{
     position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
@@ -503,7 +511,30 @@
 </main>
 
 <button class="music" id="musicBtn" aria-label="背景音乐开关" aria-pressed="false">
-  <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+  <svg class="flower" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="petG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E08FA9"/>
+        <stop offset=".34" stop-color="#FBF2DE"/>
+        <stop offset="1" stop-color="#EFD9A2"/>
+      </linearGradient>
+      <radialGradient id="coreG" cx=".36" cy=".34" r=".78">
+        <stop offset="0" stop-color="#C3DB94"/>
+        <stop offset=".55" stop-color="#84AD5F"/>
+        <stop offset="1" stop-color="#3E6B3F"/>
+      </radialGradient>
+    </defs>
+    <g class="petals">
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z"/>
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z" transform="rotate(60 32 32)"/>
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z" transform="rotate(120 32 32)"/>
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z" transform="rotate(180 32 32)"/>
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z" transform="rotate(240 32 32)"/>
+      <path d="M32 4 C 41 9 42.5 19.5 36.5 29 C 34.5 32 33.5 34 32 36 C 30.5 34 29.5 32 27.5 29 C 21.5 19.5 23 9 32 4 Z" transform="rotate(300 32 32)"/>
+    </g>
+    <circle class="core" cx="32" cy="32" r="13.2"/>
+  </svg>
+  <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
   <span class="eq"><i></i><i></i><i></i><i></i></span>
 </button>
 <audio id="bgm" loop preload="metadata" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O34IbV4wkozCpzxPikicqldLn5h"></audio>
