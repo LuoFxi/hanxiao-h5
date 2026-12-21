@@ -187,8 +187,15 @@
   .tea img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
   .tea figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:#F6EEDB;background:linear-gradient(180deg,transparent,rgba(12,31,25,.88))}
 
-  /* ===== Ⅶ 文化：竖排题字 + 印章 ===== */
-  .culture{padding:92px 0 78px;position:relative}
+  /* ===== Ⅶ 文化：竖排题字 + 印章 + 叶脉纹理 ===== */
+  .culture{padding:92px 0 78px;position:relative;overflow:hidden}
+  .culture .grain{
+    position:absolute;inset:0;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%20viewBox='0%200%20160%20160'%3E%3Cg%20fill='none'%20stroke='%23F2D084'%20stroke-opacity='.14'%20stroke-width='1'%3E%3Cpath%20d='M-10%20170%20C%2030%20120%2080%2070%20170%20-10'/%3E%3Cpath%20d='M20%20170%20C%2050%20136%2078%20108%20112%2078'/%3E%3Cpath%20d='M60%20170%20C%2082%20150%20104%20130%20134%20106'/%3E%3Cpath%20d='M-10%20100%20C%2022%2074%2048%2046%2074%208'/%3E%3Cpath%20d='M46%20-10%20C%2066%208%2088%2030%20118%2044'/%3E%3Cpath%20d='M-10%2040%20C%206%2028%2018%2016%2028%20-8'/%3E%3C/g%3E%3C/svg%3E") right top/190px 190px repeat;
+    -webkit-mask-image:linear-gradient(140deg,#000 0%,rgba(0,0,0,.45) 42%,transparent 76%);
+    mask-image:linear-gradient(140deg,#000 0%,rgba(0,0,0,.45) 42%,transparent 76%);
+  }
+  .culture .rv{position:relative;z-index:1}
   .culture .cv{display:flex;gap:26px;align-items:stretch;margin-top:30px}
   .culture .vbig{
     writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:upright;
@@ -471,6 +478,7 @@
 
   <!-- ===== Ⅶ 文化 ===== -->
   <section class="culture">
+    <div class="grain" aria-hidden="true"></div>
     <div class="rv">
       <div class="kicker" style="text-align:left"><b>Ⅶ</b>IN CULTURE</div>
       <div class="cv">
@@ -616,21 +624,46 @@
   var spot = document.getElementById('spot');
   var spTabs = document.querySelectorAll('.sp-tab');
   var spT = document.getElementById('spT'), spD = document.getElementById('spD');
-  spTabs.forEach(function(b){
-    b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+  var spotIdx = 0, spotAuto = null, spotUser = false;
+  function setSpot(i){
+    spotIdx = i;
+    spTabs.forEach(function(x, k){
+      x.classList.toggle('on', k === i);
+      x.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    });
+    var s = spots[i];
+    spot.style.setProperty('--x', s.p[0] + '%');
+    spot.style.setProperty('--y', s.p[1] + '%');
+    spT.textContent = s.t; spD.textContent = s.d;
+    spT.classList.remove('swap'); spD.classList.remove('swap');
+    void spT.offsetWidth;
+    spT.classList.add('swap'); spD.classList.add('swap');
+  }
+  spTabs.forEach(function(b, idx){
+    b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
     b.addEventListener('click', function(e){
       e.stopPropagation();
-      spTabs.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
-      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-      var s = spots[+b.dataset.i];
-      spot.style.setProperty('--x', s.p[0] + '%');
-      spot.style.setProperty('--y', s.p[1] + '%');
-      spT.textContent = s.t; spD.textContent = s.d;
-      spT.classList.remove('swap'); spD.classList.remove('swap');
-      void spT.offsetWidth;
-      spT.classList.add('swap'); spD.classList.add('swap');
+      spotUser = true;
+      if (spotAuto){ clearInterval(spotAuto); spotAuto = null; }
+      setSpot(idx);
     });
   });
+  /* 自动巡展：进入视口后依次点亮 花→蕊→叶→枝，用户一点即接管 */
+  if (!reduce){
+    var spotTour = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting){
+          if (!spotAuto && !spotUser){
+            spotAuto = setInterval(function(){
+              if (document.hidden) return;
+              setSpot((spotIdx + 1) % spots.length);
+            }, 4200);
+          }
+        } else if (spotAuto){ clearInterval(spotAuto); spotAuto = null; }
+      });
+    }, { threshold: 0.5 });
+    spotTour.observe(document.querySelector('.spot-wrap'));
+  }
   var spWrap = document.getElementById('spTabs');
   spWrap.setAttribute('role', 'group');
   spWrap.addEventListener('keydown', function(e){
