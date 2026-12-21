@@ -750,11 +750,11 @@
     else { var d = (3 - m + 12) % 12; sEl.textContent = '下一个花期 · 还有 ' + d + ' 个月'; }
   })();
 
-  /* ===== 背景音乐（记住静音偏好 · 淡入淡出） ===== */
+  /* ===== 背景音乐（自动播放 · 淡入淡出） ===== */
   var bgm = document.getElementById('bgm');
   var mBtn = document.getElementById('musicBtn');
-  /* 音乐默认打开：每次进入都从 0 音量淡入；手动暂停只对本次会话生效 */
-  var muted = false, playing = false, fadeTimer = null, TARGET = 0.5;
+  /* 音乐默认打开：进入即尝试播放，被浏览器拦截时由任意一次点击/触摸/按键接着播；手动暂停只对本次生效 */
+  var muted = false, playing = false, pending = false, armed = false, fadeTimer = null, TARGET = 0.5;
   bgm.volume = 0;
   function fadeTo(target, done){
     clearInterval(fadeTimer);
@@ -764,28 +764,48 @@
       bgm.volume = Math.max(0, Math.min(1, v));
     }, 55);
   }
+  var GESTURES = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'];
+  function onGesture(e){
+    if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+    if (muted) return;
+    start();
+  }
+  function arm(){
+    if (armed) return; armed = true;
+    GESTURES.forEach(function(n){ document.addEventListener(n, onGesture, (n === 'touchstart' || n === 'wheel') ? { passive: true } : false); });
+    document.addEventListener('WeixinJSBridgeReady', onGesture, false);
+    window.addEventListener('load', onGesture);
+  }
+  function disarm(){
+    if (!armed) return; armed = false;
+    GESTURES.forEach(function(n){ document.removeEventListener(n, onGesture); });
+    document.removeEventListener('WeixinJSBridgeReady', onGesture);
+    window.removeEventListener('load', onGesture);
+  }
   function start(){
-    if (playing || muted) return;
-    bgm.play().then(function(){
-      playing = true;
+    if (playing || muted || pending) return;
+    pending = true;
+    bgm.muted = false;
+    var p = bgm.play();
+    if (!p || !p.then){ pending = false; playing = true; mBtn.classList.add('on'); fadeTo(TARGET); disarm(); return; }
+    p.then(function(){
+      pending = false; playing = true;
       mBtn.classList.add('on');
       fadeTo(TARGET);
-      document.removeEventListener('pointerdown', kick);
-      document.removeEventListener('touchstart', kick);
-    }).catch(function(){});
+      disarm();
+    }).catch(function(){
+      pending = false; playing = false;
+      arm();
+    });
   }
-  function kick(){ start(); }
-  document.addEventListener('pointerdown', kick);
-  document.addEventListener('touchstart', kick, { passive: true });
-  document.addEventListener('WeixinJSBridgeReady', kick, false);
-  window.addEventListener('load', kick);
   mBtn.addEventListener('click', function(){
-    if (bgm.paused){
-      muted = false; playing = true;
-      bgm.play().then(function(){ mBtn.classList.add('on'); fadeTo(TARGET); }).catch(function(){ playing = false; });
+    if (muted || bgm.paused){
+      muted = false; playing = false; pending = false;
+      start();
     } else {
       muted = true; playing = false;
       mBtn.classList.remove('on');
+      mBtn.setAttribute('aria-pressed', 'false');
       fadeTo(0, function(){ bgm.pause(); });
     }
   });
@@ -797,11 +817,13 @@
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){
       if (!bgm.paused){ resumeOnShow = true; bgm.pause(); }
-    } else if (resumeOnShow && !muted){
-      resumeOnShow = false;
-      bgm.play().then(function(){ fadeTo(TARGET); }).catch(function(){});
+    } else if (!muted && (resumeOnShow || bgm.paused)){
+      resumeOnShow = false; playing = false; pending = false;
+      start();
     }
   });
+  arm();
+  start();
 
   /* ===== 阅读进度 & 回到顶部 ===== */
   var prog = document.getElementById('prog');
