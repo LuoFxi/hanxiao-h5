@@ -263,13 +263,7 @@
   .music svg{width:20px;height:20px;display:block}
   .music .eq{display:none;align-items:flex-end;gap:2.5px;height:16px}
   .music .eq i{width:2.5px;height:4px;background:var(--gold-l);border-radius:2px}
-  .music.tip::before{
-    content:"点一下 · 开声";position:absolute;right:56px;top:50%;transform:translateY(-50%);
-    white-space:nowrap;background:rgba(241,232,212,.94);color:#12261F;font-size:11.5px;letter-spacing:.1em;
-    padding:6px 12px;border-radius:30px;animation:tipIn .5s ease;
-  }
-  @keyframes tipIn{from{opacity:0;transform:translate(8px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
-
+  
   /* ===== 阅读进度 & 回到顶部 ===== */
   .prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,rgba(242,208,132,.5),var(--gold-l));z-index:10;transition:width .1s linear}
   .top{
@@ -728,9 +722,8 @@
   /* ===== 背景音乐（记住静音偏好 · 淡入淡出） ===== */
   var bgm = document.getElementById('bgm');
   var mBtn = document.getElementById('musicBtn');
-  var KEY = 'hanxiao_bgm_off';
+  /* 音乐默认打开：每次进入都从 0 音量淡入；手动暂停只对本次会话生效 */
   var muted = false, playing = false, fadeTimer = null, TARGET = 0.5;
-  try { muted = localStorage.getItem(KEY) === '1'; } catch(e){}
   bgm.volume = 0;
   function fadeTo(target, done){
     clearInterval(fadeTimer);
@@ -758,19 +751,15 @@
   mBtn.addEventListener('click', function(){
     if (bgm.paused){
       muted = false; playing = true;
-      try { localStorage.removeItem(KEY); } catch(e){}
       bgm.play().then(function(){ mBtn.classList.add('on'); fadeTo(TARGET); }).catch(function(){ playing = false; });
     } else {
       muted = true; playing = false;
-      try { localStorage.setItem(KEY, '1'); } catch(e){}
       mBtn.classList.remove('on');
       fadeTo(0, function(){ bgm.pause(); });
     }
   });
-  bgm.addEventListener('play', function(){ mBtn.classList.add('on'); mBtn.setAttribute('aria-pressed','true'); mBtn.classList.remove('tip'); });
+  bgm.addEventListener('play', function(){ mBtn.classList.add('on'); mBtn.setAttribute('aria-pressed','true'); });
   bgm.addEventListener('pause', function(){ if (!bgm.volume) mBtn.classList.remove('on'); mBtn.setAttribute('aria-pressed', bgm.paused ? 'false' : 'true'); });
-  setTimeout(function(){ if (!playing && !muted && bgm.paused) mBtn.classList.add('tip'); }, 1700);
-  mBtn.addEventListener('click', function(){ mBtn.classList.remove('tip'); });
 
   /* 切到后台自动暂停，回到前台再续播 */
   var resumeOnShow = false;
