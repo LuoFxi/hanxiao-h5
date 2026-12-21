@@ -10,6 +10,12 @@
 <meta property="og:title" content="含笑 · 半开最动人">
 <meta property="og:description" content="晚春最甜的一口香蕉香——花不开全，才叫含笑。">
 <meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NFScbktG3oq1XnxpjJtcZDMCnMg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1706">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="含笑 · 半开最动人">
+<meta name="twitter:description" content="晚春最甜的一口香蕉香——花不开全，才叫含笑。">
+<meta name="twitter:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NFScbktG3oq1XnxpjJtcZDMCnMg">
 <link rel="canonical" href="https://luofxi.github.io/hanxiao-h5/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"含笑 · 半开最动人","description":"含笑科普互动页：花期、形态、含笑家族四兄弟、十二个名字与含笑花茶、芳香油小百科。","inLanguage":"zh-CN","about":{"@type":"Thing","name":"含笑 Michelia figo"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230C1F19'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23D9A441' font-family='serif'%3E%E5%90%AB%3C/text%3E%3C/svg%3E">
@@ -133,6 +139,11 @@
   .sp-tab::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:1px;background:var(--gold-l);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .sp-tab.on{color:var(--gold-l)}
   .sp-tab.on::after{transform:scaleX(1)}
+  .sp-auto{display:none;height:2px;margin-top:-1px;background:rgba(217,164,65,.14);overflow:hidden;border-radius:2px}
+  .sp-auto.on{display:block}
+  .sp-auto i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(242,208,132,.4),var(--gold-l))}
+  .sp-auto i.run{animation:autofill 4.2s linear forwards}
+  @keyframes autofill{from{width:0}to{width:100%}}
   .sp-note{margin-top:20px;text-align:center;min-height:112px}
   .sp-note h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em;color:var(--ivory);margin:0}
   .sp-note p{font-size:13px;color:var(--dim);line-height:2.05;margin-top:10px;max-width:30em;margin-left:auto;margin-right:auto}
@@ -158,7 +169,8 @@
 
   /* ===== Ⅳ 含笑谱录：编号名录 ===== */
   .lex{counter-reset:lex;margin:30px 0 0;display:block;background:linear-gradient(180deg,rgba(38,80,60,.5),rgba(22,52,40,.28));border:1px solid var(--line);border-radius:22px;padding:4px 20px;box-shadow:0 18px 44px rgba(4,14,10,.28)}
-  .lex div{counter-increment:lex;display:grid;grid-template-columns:32px 1fr;column-gap:8px;padding:15px 0 13px;border-bottom:1px solid rgba(217,164,65,.14)}
+  .lex div{counter-increment:lex;display:grid;grid-template-columns:32px 1fr;column-gap:8px;padding:15px 8px 13px;margin:0 -8px;border-bottom:1px solid rgba(217,164,65,.14);border-radius:10px;transition:background .35s}
+  .lex div:hover{background:rgba(217,164,65,.06)}
   .lex div:last-child{border-bottom:0}
   .lex div::before{content:counter(lex,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--serif);font-weight:600;font-size:13px;color:var(--gold);letter-spacing:.04em;padding-top:4px;opacity:.9}
   .lex dt{font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.1em;color:var(--gold-l);display:flex;align-items:baseline;gap:8px}
@@ -301,8 +313,8 @@
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<canvas id="petals"></canvas>
-<div class="toast" id="toast">是香蕉味儿的</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="toast" id="toast" aria-live="polite">是香蕉味儿的</div>
 
 <main>
 
@@ -360,6 +372,7 @@
         <button class="sp-tab" data-i="2"><small>03</small>叶</button>
         <button class="sp-tab" data-i="3"><small>04</small>枝</button>
       </div>
+      <div class="sp-auto" id="spAuto" aria-hidden="true"><i></i></div>
       <div class="sp-note" id="spNote">
         <h3 id="spT">花 · 六片，只开一半</h3>
         <p id="spD">花单生叶腋，花被片 6 枚、肉质肥厚，淡黄或乳白，边缘常带紫红晕。花开时只微微张开一条缝、微微下垂，像含羞带笑；花期 3–5 月，花和叶一起长出来。</p>
@@ -625,6 +638,16 @@
   var spTabs = document.querySelectorAll('.sp-tab');
   var spT = document.getElementById('spT'), spD = document.getElementById('spD');
   var spotIdx = 0, spotAuto = null, spotUser = false;
+  var spAutoEl = document.getElementById('spAuto'), spBar = spAutoEl.firstElementChild;
+  function markAuto(){
+    if (!spotAuto) return;
+    spAutoEl.classList.add('on');
+    spBar.classList.remove('run'); void spBar.offsetWidth; spBar.classList.add('run');
+  }
+  function stopAuto(){
+    if (spotAuto){ clearInterval(spotAuto); spotAuto = null; }
+    spAutoEl.classList.remove('on'); spBar.classList.remove('run');
+  }
   function setSpot(i){
     spotIdx = i;
     spTabs.forEach(function(x, k){
@@ -638,13 +661,14 @@
     spT.classList.remove('swap'); spD.classList.remove('swap');
     void spT.offsetWidth;
     spT.classList.add('swap'); spD.classList.add('swap');
+    markAuto();
   }
   spTabs.forEach(function(b, idx){
     b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
     b.addEventListener('click', function(e){
       e.stopPropagation();
       spotUser = true;
-      if (spotAuto){ clearInterval(spotAuto); spotAuto = null; }
+      stopAuto();
       setSpot(idx);
     });
   });
@@ -658,8 +682,9 @@
               if (document.hidden) return;
               setSpot((spotIdx + 1) % spots.length);
             }, 4200);
+            markAuto();
           }
-        } else if (spotAuto){ clearInterval(spotAuto); spotAuto = null; }
+        } else if (spotAuto){ stopAuto(); }
       });
     }, { threshold: 0.5 });
     spotTour.observe(document.querySelector('.spot-wrap'));
